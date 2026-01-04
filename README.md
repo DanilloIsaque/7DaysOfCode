@@ -1,8 +1,6 @@
 # 7DaysOfCode C# - Tamagotchi Pokémon
 Repositório voltado a desenvolver as atividades do 7 Days Of Code
 
-# Desafio 7 Days of C# - Tamagotchi Pokémon
-
 ## Branchs
 
 ### Dia 1

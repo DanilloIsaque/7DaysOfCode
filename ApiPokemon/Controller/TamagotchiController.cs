@@ -24,10 +24,9 @@ namespace ApiPokemon.Controller
             (133, "Eevee")
         };
 
-        public TamagotchiController(HttpClient client, Menu view)
+        public TamagotchiController(PokemonService service, Menu view)
         {
-            var http = client ?? new HttpClient();
-            _service = new PokemonService(http);
+            _service = service ?? throw new ArgumentNullException(nameof(service));
             _view = view ?? throw new ArgumentNullException(nameof(view));
         }
 

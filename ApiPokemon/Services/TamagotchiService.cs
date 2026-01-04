@@ -1,8 +1,9 @@
-﻿using System;
+﻿using ApiPokemon.Models;
+using AutoMapper;
+using System;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using ApiPokemon.Models;
 
 namespace ApiPokemon.Service
 {
@@ -17,6 +18,17 @@ namespace ApiPokemon.Service
             _client = client ?? new HttpClient();
         }
 
+        private readonly IMapper _mapper;
+
+        public PokemonService(IMapper mapper)
+        {
+            _mapper = mapper;
+        }
+
+        public MascoteDto CriarMascote(Mascote mascote)
+        {
+            return _mapper.Map<MascoteDto>(mascote);
+        }
         public async Task<Mascote> GetPokemonAsync(int id)
         {
             try
